@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>阅读 · 观影计划</title>
+    <meta name="description" content="记录自己的阅读/观影计划：预计完成时间、实际完成时间、勾选完成、删除、统计，本地存储不丢失。" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header card">
+        <div class="header-top">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true"></div>
+            <div class="brand-text">
+              <div class="brand-title">阅读 · 观影计划</div>
+              <div class="brand-subtitle">清爽蓝色风格 · 本地存储 · 勾选自动记录完成时间</div>
+            </div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="计划类型切换">
+            <button class="tab" id="tab-books" role="tab" aria-selected="true" aria-controls="panel" data-list="books" type="button">
+              书单
+            </button>
+            <button class="tab" id="tab-movies" role="tab" aria-selected="false" aria-controls="panel" data-list="movies" type="button">
+              影单
+            </button>
+          </div>
+        </div>
+        <div class="header-bottom">
+          <div class="stats">
+            <span class="stat">
+              <span class="stat-label">未完成</span>
+              <span class="stat-value" id="count-todo">0</span>
+            </span>
+            <span class="stat">
+              <span class="stat-label">已完成</span>
+              <span class="stat-value" id="count-done">0</span>
+            </span>
+          </div>
+          <button class="btn btn-ghost" id="btn-clear-done" type="button" title="删除当前列表已完成任务">
+            清理已完成
+          </button>
+        </div>
+      </header>
+
+      <main class="main card" id="panel" role="tabpanel" aria-labelledby="tab-books">
+        <form class="composer" id="form-add">
+          <label class="field">
+            <span class="field-label">任务内容</span>
+            <input
+              class="input"
+              id="input-text"
+              type="text"
+              placeholder="例如：读完《XXX》 / 看完《YYY》"
+              maxlength="120"
+              autocomplete="off"
+              required
+            />
+          </label>
+          <label class="field">
+            <span class="field-label">预计完成时间</span>
+            <input class="input" id="input-planned" type="datetime-local" />
+          </label>
+          <button class="btn btn-primary" type="submit">添加</button>
+        </form>
+
+        <section class="list" aria-label="任务列表">
+          <ul class="items" id="items"></ul>
+          <div class="empty" id="empty">
+            还没有任务。先添加一个吧。
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>数据仅保存在本机浏览器（LocalStorage），刷新不会丢失。</span>
+      </footer>
+    </div>
+
+    <template id="tpl-item">
+      <li class="item">
+        <label class="check">
+          <input class="checkbox" type="checkbox" />
+          <span class="check-ui" aria-hidden="true"></span>
+        </label>
+
+        <div class="content">
+          <div class="text"></div>
+          <div class="meta">
+            <div class="meta-block">
+              <div class="meta-label">预计</div>
+              <input class="meta-input input" type="datetime-local" />
+            </div>
+            <div class="meta-block">
+              <div class="meta-label">实际</div>
+              <div class="meta-value"></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-danger btn-icon" type="button" title="删除">
+          删除
+        </button>
+      </li>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+
